@@ -1,0 +1,48 @@
+<div class="dashboard-container">
+  <h2>Employee Dashboard</h2>
+
+  <div class="cards-container">
+    <div class="card">
+      <h3>Total Employees</h3>
+      <p class="card-value">{{ totalEmployees }}</p>
+    </div>
+    <div class="card">
+      <h3>Active Employees</h3>
+      <p class="card-value">{{ activeEmployees }}</p>
+    </div>
+    <div class="card">
+      <h3>Departments</h3>
+      <p class="card-value">{{ totalDepartments }}</p>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        placeholder="Search employees by name..." 
+        [(ngModel)]="searchTerm" 
+      />
+    </div>
+
+    <table class="employee-table">
+      <thead>
+        <tr>
+          <th>Employee Name</th>
+          <th>Department</th>
+          <th>Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of filteredEmployees">
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.salary | currency:'INR' }}</td>
+        </tr>
+        <tr *ngIf="filteredEmployees.length === 0">
+          <td colspan="3" class="no-results">No employees found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

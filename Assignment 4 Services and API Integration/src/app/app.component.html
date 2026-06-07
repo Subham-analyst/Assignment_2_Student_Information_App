@@ -1,0 +1,19 @@
+<main class="main">
+  <div class="content">
+    <h1>User List Application</h1>
+    <p>Fetching data from https://jsonplaceholder.typicode.com/users</p>
+    
+    <div class="user-list">
+      @for (user of users; track user.id) {
+        <div class="user-card">
+          <h2>{{ user.name }}</h2>
+          <p><strong>Email:</strong> {{ user.email }}</p>
+          <p><strong>Website:</strong> {{ user.website }}</p>
+        </div>
+      } @empty {
+        <p>Loading users...</p>
+      }
+    </div>
+  </div>
+</main>
+<router-outlet />

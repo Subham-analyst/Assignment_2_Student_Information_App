@@ -1,0 +1,67 @@
+<div class="container">
+  <header>
+    <h1>Student Management System</h1>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>{{ isEditing ? 'Update Student' : 'Add Student' }}</h2>
+      <form (ngSubmit)="onSubmit()" #studentForm="ngForm">
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" [(ngModel)]="currentStudent.name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" [(ngModel)]="currentStudent.email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="course">Course:</label>
+          <input type="text" id="course" name="course" [(ngModel)]="currentStudent.course" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="!studentForm.form.valid">
+            {{ isEditing ? 'Update' : 'Add' }}
+          </button>
+          @if(isEditing) {
+            <button type="button" class="btn-cancel" (click)="resetForm()">Cancel</button>
+          }
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Student List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of students; track student.id) {
+            <tr>
+              <td>{{ student.name }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.course }}</td>
+              <td class="action-buttons">
+                <button class="btn-edit" (click)="editStudent(student)">Edit</button>
+                <button class="btn-delete" (click)="deleteStudent(student.id)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty-state">No students found. Please add some.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
